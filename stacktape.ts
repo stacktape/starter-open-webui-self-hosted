@@ -3,16 +3,16 @@ import { $Secret, PrebuiltImagePackaging, WebService, defineConfig } from 'stack
 export default defineConfig(() => {
   const openWebUi = new WebService({
     packaging: new PrebuiltImagePackaging({
-      image: 'ghcr.io/open-webui/open-webui:main'
+      image: 'ghcr.io/open-webui/open-webui:main',
     }),
     resources: {
       cpu: 1,
-      memory: 2048
+      memory: 2048,
     },
-    environment: { PORT: '3000', OPENAI_API_KEY: $Secret('openai-api-key') }
+    environment: { PORT: '3000', OPENAI_API_KEY: $Secret('openai-api-key') },
   });
 
   return {
-    resources: { openWebUi }
+    resources: { openWebUi },
   };
 });
